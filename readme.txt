@@ -1,0 +1,1 @@
+to create html report or to run collection you must define api key and token from Trello in environment variables and define id member and type in collection variables 

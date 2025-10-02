@@ -1,0 +1,711 @@
+{
+	"info": {
+		"_postman_id": "7ea87c20-68c0-4896-b43d-69d3aee6a421",
+		"name": "Trello_API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38837641"
+	},
+	"item": [
+		{
+			"name": "Create_board(vaild)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Parse the response JSON\r",
+							"let response = pm.response.json();\r",
+							"\r",
+							"pm.test(\"Verify the 'name' attribute in the response is the same as sent in the request\", function () {\r",
+							"    let jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData).to.have.property(\"name\");\r",
+							"    pm.expect(jsonData.name).to.eql(pm.collectionVariables.get(\"name\")); \r",
+							"});\r",
+							"pm.collectionVariables.set(\"id\", response.id);\r",
+							"pm.collectionVariables.set(\"idOrganization\", response.idOrganization);\r",
+							"//  Log to console for verification\r",
+							"console.log(\"Saved id:\", response.id);\r",
+							"console.log(\"Saved idOrganization:\", response.idOrganization);\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.collectionVariables.set(\"name\", pm.variables.replaceIn(\"{{$randomFirstName}}\"));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/boards/?name={{name}}&key={{APIKey}}&token={{APIToken}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"boards",
+						""
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": "{{name}}"
+						},
+						{
+							"key": "key",
+							"value": "{{APIKey}}"
+						},
+						{
+							"key": "token",
+							"value": "{{APIToken}}"
+						},
+						{
+							"key": null,
+							"value": "",
+							"disabled": true
+						}
+					]
+				},
+				"description": "Generated from cURL: curl --request POST \\\r\n  --url 'https://api.trello.com/1/boards/?name={name}&key=APIKey&token=APIToken'"
+			},
+			"response": []
+		},
+		{
+			"name": "Create_board(invaild)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response has error message for missing 'name'\", function () {\r",
+							"    let jsonData = pm.response.json();\r",
+							"    pm.expect(pm.response.code).to.eql(400); // Bad Request\r",
+							"    pm.expect(jsonData).to.have.property(\"message\");\r",
+							"    pm.expect(jsonData.message).to.include(\"invalid value for name\");\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/boards/?key={{APIKey}}&token={{APIToken}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"boards",
+						""
+					],
+					"query": [
+						{
+							"key": "key",
+							"value": "{{APIKey}}"
+						},
+						{
+							"key": "token",
+							"value": "{{APIToken}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update_board(name&desc)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Parse the response JSON\r",
+							"let response = pm.response.json();\r",
+							"\r",
+							"pm.test(\"Verify the 'name' attribute in the response is the same as sent in the request\", function () {\r",
+							"    let jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData).to.have.property(\"name\");\r",
+							"    pm.expect(jsonData.name).to.eql(pm.collectionVariables.get(\"name\")); \r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.collectionVariables.set(\"name\", pm.variables.replaceIn(\"{{$randomFirstName}}\"));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/boards/{{id}}?key={{APIKey}}&token={{APIToken}}&name={{name}}&desc=\"test for trello dashboard\"",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"boards",
+						"{{id}}"
+					],
+					"query": [
+						{
+							"key": "key",
+							"value": "{{APIKey}}"
+						},
+						{
+							"key": "token",
+							"value": "{{APIToken}}"
+						},
+						{
+							"key": "name",
+							"value": "{{name}}"
+						},
+						{
+							"key": "desc",
+							"value": "\"test for trello dashboard\""
+						}
+					]
+				},
+				"description": "Generated from cURL: curl --request PUT \\\r\n  --url 'https://api.trello.com/1/boards/{id}?key=APIKey&token=APIToken'"
+			},
+			"response": []
+		},
+		{
+			"name": "Add_member_to_board",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"\r",
+							"pm.test(\"idMember matches the required pattern\", function () {\r",
+							"    const memberId = pm.collectionVariables.get(\"idMember\");\r",
+							"    pm.expect(memberId).to.match(/^[0-9a-fA-F]{24}$/);\r",
+							"});\r",
+							"pm.test(\"Member successfully added to board\", function () {\r",
+							"    pm.expect(pm.response.code).to.eql(200);\r",
+							"});\r",
+							"// Parse the response body\r",
+							"let jsonData = pm.response.json();\r",
+							"\r",
+							"// Get the values for idMember and typeMember from variables\r",
+							"let idMember = pm.collectionVariables.get(\"idMember\");\r",
+							"let typeMember = pm.collectionVariables.get(\"typeMember\");\r",
+							"\r",
+							"// Test to check if idMember and typeMember exist in memberships\r",
+							"pm.test(\"idMember and typeMember are found in memberships\", function () {\r",
+							"    // Find the membership with the matching idMember\r",
+							"    let membership = jsonData.memberships.find(m => m.idMember === idMember && m.memberType === typeMember);\r",
+							"\r",
+							"    // Validate the membership exists\r",
+							"    pm.expect(membership, `Membership with idMember: ${idMember} and memberType: ${typeMember} not found`).to.exist;\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/boards/{{id}}/members/{{idMember}}?type={{typeMember}}&key={{APIKey}}&token={{APIToken}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"boards",
+						"{{id}}",
+						"members",
+						"{{idMember}}"
+					],
+					"query": [
+						{
+							"key": "type",
+							"value": "{{typeMember}}"
+						},
+						{
+							"key": "key",
+							"value": "{{APIKey}}"
+						},
+						{
+							"key": "token",
+							"value": "{{APIToken}}"
+						}
+					]
+				},
+				"description": "Generated from cURL: curl --request PUT \\\r\n  --url 'https://api.trello.com/1/boards/{id}/members/{idMember}?type={type}&key=APIKey&token=APIToken'"
+			},
+			"response": [
+				{
+					"name": "Add_member_to_board",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/boards/{{id}}/members/{{idMember}}?type=normal&key={{APIKey}}&token={{APIToken}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"boards",
+								"{{id}}",
+								"members",
+								"{{idMember}}"
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "normal"
+								},
+								{
+									"key": "key",
+									"value": "{{APIKey}}"
+								},
+								{
+									"key": "token",
+									"value": "{{APIToken}}"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "1183"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 19 Jan 2025 12:52:03 GMT"
+						},
+						{
+							"key": "Referrer-Policy",
+							"value": "strict-origin-when-cross-origin"
+						},
+						{
+							"key": "X-Dns-Prefetch-Control",
+							"value": "off"
+						},
+						{
+							"key": "X-Download-Options",
+							"value": "noopen"
+						},
+						{
+							"key": "X-Frame-Options",
+							"value": "DENY"
+						},
+						{
+							"key": "X-Permitted-Cross-Domain-Policies",
+							"value": "none"
+						},
+						{
+							"key": "Surrogate-Control",
+							"value": "no-store"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "max-age=0, must-revalidate, no-cache, no-store"
+						},
+						{
+							"key": "Expires",
+							"value": "Thu, 01 Jan 1970 00:00:00"
+						},
+						{
+							"key": "X-Trello-Version",
+							"value": "1.327023.0"
+						},
+						{
+							"key": "X-Trello-Environment",
+							"value": "Production"
+						},
+						{
+							"key": "X-Rate-Limit-Api-Token-Interval-Ms",
+							"value": "10000"
+						},
+						{
+							"key": "X-Rate-Limit-Api-Token-Max",
+							"value": "100"
+						},
+						{
+							"key": "X-Rate-Limit-Api-Token-Remaining",
+							"value": "99"
+						},
+						{
+							"key": "X-Rate-Limit-Db-Query-Time-Interval-Ms",
+							"value": "600000"
+						},
+						{
+							"key": "X-Rate-Limit-Db-Query-Time-Max",
+							"value": "7200000"
+						},
+						{
+							"key": "X-Rate-Limit-Db-Query-Time-Remaining",
+							"value": "7199990"
+						},
+						{
+							"key": "X-Rate-Limit-Api-Key-Interval-Ms",
+							"value": "10000"
+						},
+						{
+							"key": "X-Rate-Limit-Api-Key-Max",
+							"value": "300"
+						},
+						{
+							"key": "X-Rate-Limit-Api-Key-Remaining",
+							"value": "299"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Access-Control-Allow-Methods",
+							"value": "GET, PUT, POST, DELETE"
+						},
+						{
+							"key": "Access-Control-Allow-Headers",
+							"value": "Authorization, Accept, Content-Type"
+						},
+						{
+							"key": "Access-Control-Expose-Headers",
+							"value": "x-rate-limit-api-key-interval-ms, x-rate-limit-api-key-max, x-rate-limit-api-key-remaining, x-rate-limit-api-token-interval-ms, x-rate-limit-api-token-max, x-rate-limit-api-token-remaining"
+						},
+						{
+							"key": "X-Rate-Limit-Member-Interval-Ms",
+							"value": "10000"
+						},
+						{
+							"key": "X-Rate-Limit-Member-Max",
+							"value": "375"
+						},
+						{
+							"key": "X-Rate-Limit-Member-Remaining",
+							"value": "374"
+						},
+						{
+							"key": "X-Server-Time",
+							"value": "1737291123020"
+						},
+						{
+							"key": "Server",
+							"value": "AtlassianEdge"
+						},
+						{
+							"key": "X-Content-Type-Options",
+							"value": "nosniff"
+						},
+						{
+							"key": "X-Xss-Protection",
+							"value": "1; mode=block"
+						},
+						{
+							"key": "Atl-Traceid",
+							"value": "fe29339a38a24172ba4a43aaa2901f8f"
+						},
+						{
+							"key": "Atl-Request-Id",
+							"value": "fe29339a-38a2-4172-ba4a-43aaa2901f8f"
+						},
+						{
+							"key": "Strict-Transport-Security",
+							"value": "max-age=63072000; preload"
+						},
+						{
+							"key": "Report-To",
+							"value": "{\"endpoints\": [{\"url\": \"https://dz8aopenkvv6s.cloudfront.net\"}], \"group\": \"endpoint-1\", \"include_subdomains\": true, \"max_age\": 600}"
+						},
+						{
+							"key": "Nel",
+							"value": "{\"failure_fraction\": 0.001, \"include_subdomains\": true, \"max_age\": 600, \"report_to\": \"endpoint-1\"}"
+						},
+						{
+							"key": "Server-Timing",
+							"value": "atl-edge;dur=732,atl-edge-internal;dur=7,atl-edge-upstream;dur=726,atl-edge-pop;desc=\"aws-eu-central-1\""
+						},
+						{
+							"key": "X-Cache",
+							"value": "Miss from cloudfront"
+						},
+						{
+							"key": "Via",
+							"value": "1.1 3f527ee9fbe339bd7e068ea8f527ef44.cloudfront.net (CloudFront)"
+						},
+						{
+							"key": "X-Amz-Cf-Pop",
+							"value": "CAI50-P1"
+						},
+						{
+							"key": "X-Amz-Cf-Id",
+							"value": "LYODxaPdgY1CrT4JjBHPB9SlJACvu4NoBbQOsb3bR33PRRpi0nf2VQ=="
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": \"678ce145ae4e5f121e80e2fe\",\n    \"members\": [\n        {\n            \"id\": \"63d921cafb00392c0ef6c1d2\",\n            \"activityBlocked\": false,\n            \"avatarHash\": \"6590319e7709a348428b8b3e9a26a2e9\",\n            \"avatarUrl\": \"https://trello-members.s3.amazonaws.com/63d921cafb00392c0ef6c1d2/6590319e7709a348428b8b3e9a26a2e9\",\n            \"fullName\": \"Sara Hossny Hassan\",\n            \"idMemberReferrer\": \"5d46adc5d02cfb87afd832eb\",\n            \"initials\": \"SH\",\n            \"nonPublic\": {},\n            \"nonPublicAvailable\": true,\n            \"username\": \"sarahossnyhassan\",\n            \"confirmed\": true,\n            \"memberType\": \"normal\"\n        },\n        {\n            \"id\": \"673c59c827a638b799b32ea8\",\n            \"activityBlocked\": false,\n            \"avatarHash\": \"6168346782f8f16e9355c0078da240bf\",\n            \"avatarUrl\": \"https://trello-members.s3.amazonaws.com/673c59c827a638b799b32ea8/6168346782f8f16e9355c0078da240bf\",\n            \"fullName\": \"Yara zidan\",\n            \"idMemberReferrer\": null,\n            \"initials\": \"YZ\",\n            \"nonPublic\": {},\n            \"nonPublicAvailable\": true,\n            \"username\": \"yarazedan980\",\n            \"confirmed\": true,\n            \"memberType\": \"normal\"\n        }\n    ],\n    \"memberships\": [\n        {\n            \"id\": \"678ce145ae4e5f121e80e329\",\n            \"idMember\": \"63d921cafb00392c0ef6c1d2\",\n            \"memberType\": \"admin\",\n            \"unconfirmed\": false,\n            \"deactivated\": false,\n            \"orgMemberType\": \"admin\"\n        },\n        {\n            \"id\": \"678cf57260ec2b42ad79cc85\",\n            \"idMember\": \"673c59c827a638b799b32ea8\",\n            \"memberType\": \"normal\",\n            \"unconfirmed\": false,\n            \"deactivated\": false,\n            \"orgMemberType\": null\n        }\n    ]\n}"
+				}
+			]
+		},
+		{
+			"name": "Get_Members",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Parse the response body\r",
+							"let jsonData = pm.response.json();\r",
+							"\r",
+							"// Check that the response status is 200 (OK)\r",
+							"pm.test(\"Response status is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Verify the size of the members array is 2\r",
+							"pm.test(\"Response contains exactly 2 members\", function () {\r",
+							"    pm.expect(jsonData).to.be.an(\"array\"); // Ensure the response is an array\r",
+							"    pm.expect(jsonData.length).to.eql(2);  // Ensure the array length is 2\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/boards/{{id}}/members?key={{APIKey}}&token={{APIToken}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"boards",
+						"{{id}}",
+						"members"
+					],
+					"query": [
+						{
+							"key": "key",
+							"value": "{{APIKey}}"
+						},
+						{
+							"key": "token",
+							"value": "{{APIToken}}"
+						}
+					]
+				},
+				"description": "Generated from cURL: curl --request GET \\\r\n  --url 'https://api.trello.com/1/boards/{id}/members?key=APIKey&token=APIToken'"
+			},
+			"response": []
+		},
+		{
+			"name": "Delete_member",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Parse the response body\r",
+							"let jsonData = pm.response.json();\r",
+							"let idMember = pm.collectionVariables.get(\"idMember\");\r",
+							"let typeMember = pm.collectionVariables.get(\"typeMember\");\r",
+							"// Check that the response status is 200 (OK)\r",
+							"pm.test(\"Response status is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"idMember and typeMember are not found in memberships list (delete check)\", function () {\r",
+							"    // Check if 'memberships' property exists in the response data\r",
+							"    if (jsonData.hasOwnProperty('members')) {\r",
+							"        // Search for the membership in the 'memberships' list\r",
+							"        let membership = jsonData.members.find(m => m.idMember === idMember && m.memberType === typeMember);\r",
+							"\r",
+							"        // Validate the membership does not exist\r",
+							"        pm.expect(membership, `Deleted membership with idMember: ${idMember} and memberType: ${typeMember} should not exist`).to.not.exist;\r",
+							"    } else {\r",
+							"        pm.expect(jsonData.members, 'Members property not found in the response data').to.exist;\r",
+							"    }\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/boards/{{id}}/members/{{idMember}}?key={{APIKey}}&token={{APIToken}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"boards",
+						"{{id}}",
+						"members",
+						"{{idMember}}"
+					],
+					"query": [
+						{
+							"key": "key",
+							"value": "{{APIKey}}"
+						},
+						{
+							"key": "token",
+							"value": "{{APIToken}}"
+						}
+					]
+				},
+				"description": "Generated from cURL: curl --request DELETE \\\r\n  --url 'https://api.trello.com/1/boards/{id}/members/{idMember}?key=APIKey&token=APIToken'"
+			},
+			"response": []
+		},
+		{
+			"name": "Delete_board",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/boards/{{id}}?key={{APIKey}}&token={{APIToken}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"boards",
+						"{{id}}"
+					],
+					"query": [
+						{
+							"key": "key",
+							"value": "{{APIKey}}"
+						},
+						{
+							"key": "token",
+							"value": "{{APIToken}}"
+						}
+					]
+				},
+				"description": "Generated from cURL: curl --request DELETE \\\r\n  --url 'https://api.trello.com/1/boards/{id}?key=APIKey&token=APIToken'"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "name",
+			"value": ""
+		},
+		{
+			"key": "id",
+			"value": ""
+		},
+		{
+			"key": "idMember",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "typeMember",
+			"value": "",
+			"type": "default"
+		},
+
+		{
+			"key": "desc",
+			"value": ""
+		}
+	]
+}
